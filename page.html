@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<!--
+  【著作權聲明】
+  伊叫啥物名(交通工具) - 遊戲 — 台語教學網頁
+  Copyright © 2026 詹宗龍（臺中明道中學）. All rights reserved.
+  【引用來源】
+  交通工具圖片蒐集自網路，著作權屬各原權利人，僅限於教學使用。
+  臺羅字型使用「豆腐烏 Tauhu Oo」（https://tauhu.tw/），依 SIL Open Font License 1.1 授權。
+  本網頁之程式碼、版面與教案設計著作權屬詹宗龍所有，僅供非營利之教育教學使用；前述引用之他人作品，著作權仍屬各原權利人。
+  未經著作權人書面授權，不得重製、改作、散布或修改本網頁之全部或一部分。
+-->
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="詹宗龍（臺中明道中學）">
+    <meta name="copyright" content="© 2026 詹宗龍（臺中明道中學）。保留一切權利。">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>交通工具亂數</title>
+    <link href="https://tauhu.tw/tauhu-oo.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: tauhu-oo, sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #000;
+        }
+
+        #game-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* 橫式螢幕使用 pic.png */
+        @media screen and (orientation: landscape) {
+            #game-container {
+                background-image: url("img/image.jpg");
+                background-size: 100% 100%;
+            }
+        }
+
+        /* 直式螢幕使用 pic2.png */
+        @media screen and (orientation: portrait) {
+            #game-container {
+                background-image: url("img/image.png");
+            }
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column-reverse;
+            padding: 2vh 2vw;
+            transform: translateY(-30pt);
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        .slide-image {
+            max-width: 60%;
+            max-height: 60%;
+            object-fit: contain;
+            animation: fadeIn 0.1s ease-in;
+            pointer-events: none;
+        }
+
+        .slide-text {
+            font-size: 4vw;
+            color: #333;
+            margin-bottom: 2vh;
+            text-align: center;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+            animation: fadeIn 0.1s ease-in;
+        }
+
+        /* 橫式螢幕羅馬字放大 0.8 倍 */
+        @media screen and (orientation: landscape) {
+            .slide-text {
+                font-size: calc(4vw * 1.8);
+            }
+        }
+
+        /* 直式螢幕羅馬字放大 0.5 倍 */
+        @media screen and (orientation: portrait) {
+            .slide-text {
+                font-size: calc(4vw * 1.5);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        #status {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 18px;
+            z-index: 1000;
+        }
+
+        /* 台羅拼音表按鈕 */
+        #tailo-btn {
+            position: fixed;
+            top: 80px;
+            left: 20px;
+            background: rgba(0,100,200,0.8);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 1000;
+            transition: background 0.3s;
+        }
+
+        #tailo-btn:hover {
+            background: rgba(0,120,220,0.9);
+        }
+
+        /* 台羅拼音表全螢幕顯示 */
+        #tailo-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        #tailo-overlay.show {
+            display: flex;
+        }
+
+        #tailo-image {
+            max-width: 95vw;
+            max-height: 85vh;
+            object-fit: contain;
+        }
+
+        #tailo-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(200,0,0,0.8);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        #tailo-close-btn:hover {
+            background: rgba(220,0,0,0.9);
+        }
+
+        /* 響應式設計 - 平板 */
+        @media screen and (max-width: 1024px) {
+            .slide-image {
+                max-width: 70%;
+                max-height: 65%;
+            }
+
+            #status {
+                font-size: 16px;
+                padding: 8px 16px;
+                top: 15px;
+                left: 15px;
+            }
+
+            #tailo-btn {
+                font-size: 16px;
+                padding: 8px 16px;
+                top: 65px;
+                left: 15px;
+            }
+        }
+
+        /* 響應式設計 - 手機 */
+        @media screen and (max-width: 768px) {
+            .slide {
+                padding: 3vh 3vw;
+            }
+
+            .slide-image {
+                max-width: 80%;
+                max-height: 70%;
+            }
+
+            .slide-text {
+                margin-bottom: 3vh;
+            }
+
+            #status {
+                font-size: 14px;
+                padding: 8px 12px;
+                top: 10px;
+                left: 10px;
+            }
+
+            #tailo-btn {
+                font-size: 14px;
+                padding: 8px 12px;
+                top: 55px;
+                left: 10px;
+            }
+
+            #tailo-close-btn {
+                font-size: 18px;
+                padding: 10px 20px;
+                top: 15px;
+                right: 15px;
+            }
+        }
+
+        /* 響應式設計 - 小手機 */
+        @media screen and (max-width: 480px) {
+            .slide {
+                padding: 2vh 2vw;
+            }
+
+            .slide-image {
+                max-width: 85%;
+                max-height: 65%;
+            }
+
+            .slide-text {
+                margin-bottom: 2vh;
+            }
+
+            #status {
+                font-size: 12px;
+                padding: 6px 10px;
+                top: 8px;
+                left: 8px;
+            }
+
+            #tailo-btn {
+                font-size: 12px;
+                padding: 6px 10px;
+                top: 48px;
+                left: 8px;
+            }
+
+            #tailo-close-btn {
+                font-size: 16px;
+                padding: 8px 16px;
+                top: 10px;
+                right: 10px;
+            }
+        }
+
+        /* 橫向模式優化 */
+        @media screen and (orientation: landscape) and (max-height: 600px) {
+            .slide-image {
+                max-height: 55%;
+            }
+
+            .slide-text {
+                font-size: calc(3vh * 1.8);
+                margin-bottom: 1vh;
+            }
+        }
+    </style>
+<!--FAVICON--><link rel="icon" type="image/png" sizes="192x192" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png"><!--/FAVICON-->
+</head>
+<body>
+    <div id="game-container">
+
+        <div class="slide" data-id="1">
+            <img src="img/1.jpg" alt="投影片 1" class="slide-image">
+            <div class="slide-text">thoo-lá-khuh</div>
+        </div>
+        <div class="slide" data-id="2">
+            <img src="img/1.jpg" alt="投影片 2" class="slide-image">
+            <div class="slide-text">卡車khah-tshia</div>
+        </div>
+        <div class="slide" data-id="3">
+            <img src="img/3.jpg" alt="投影片 3" class="slide-image">
+            <div class="slide-text">𣁳仔機khat-á-ki</div>
+        </div>
+        <div class="slide" data-id="4">
+            <img src="img/3.jpg" alt="投影片 4" class="slide-image">
+            <div class="slide-text">怪手kuài-tshiú</div>
+        </div>
+        <div class="slide" data-id="5">
+            <img src="img/5.jpg" alt="投影片 5" class="slide-image">
+            <div class="slide-text">發財仔車huat-tsâi-á-tshia</div>
+        </div>
+        <div class="slide" data-id="6">
+            <img src="img/6.jpg" alt="投影片 6" class="slide-image">
+            <div class="slide-text">黜塗機thuh-thôo-ki</div>
+        </div>
+        <div class="slide" data-id="7">
+            <img src="img/6.jpg" alt="投影片 7" class="slide-image">
+            <div class="slide-text">攄塗機lu-thôo-ki</div>
+        </div>
+        <div class="slide" data-id="8">
+            <img src="img/6.jpg" alt="投影片 8" class="slide-image">
+            <div class="slide-text">山貓suann-niau</div>
+        </div>
+        <div class="slide" data-id="9">
+            <img src="img/9.jpg" alt="投影片 9" class="slide-image">
+            <div class="slide-text">ha̋n-tóo-luh</div>
+        </div>
+        <div class="slide" data-id="10">
+            <img src="img/10.jpg" alt="投影片 10" class="slide-image">
+            <div class="slide-text">砂石仔車sua-tsio̍h-á-tshia</div>
+        </div>
+        <div class="slide" data-id="11">
+            <img src="img/11.jpg" alt="投影片 11" class="slide-image">
+            <div class="slide-text">oo-tóo-bái</div>
+        </div>
+        <div class="slide" data-id="12">
+            <img src="img/11.jpg" alt="投影片 12" class="slide-image">
+            <div class="slide-text">機車ki-tshia</div>
+        </div>
+        <div class="slide" data-id="13">
+            <img src="img/13.jpg" alt="投影片 13" class="slide-image">
+            <div class="slide-text">ba̍k-kú-mí-lah</div>
+        </div>
+        <div class="slide" data-id="14">
+            <img src="img/14.jpg" alt="投影片 14" class="slide-image">
+            <div class="slide-text">ba̍k-kú-mí-lah</div>
+        </div>
+        <div class="slide" data-id="15">
+            <img src="img/15.jpg" alt="投影片 15" class="slide-image">
+            <div class="slide-text">吊車tiàu-tshia</div>
+        </div>
+        <div class="slide" data-id="16">
+            <img src="img/16.jpg" alt="投影片 16" class="slide-image">
+            <div class="slide-text">水龍車tsuí-lîng-tshia</div>
+        </div>
+        <div class="slide" data-id="17">
+            <img src="img/16.jpg" alt="投影片 17" class="slide-image">
+            <div class="slide-text">拍火車phah-hué-tshia</div>
+        </div>
+        <div class="slide" data-id="18">
+            <img src="img/16.jpg" alt="投影片 18" class="slide-image">
+            <div class="slide-text">消防車siau-hông-tshia</div>
+        </div>
+        <div class="slide" data-id="19">
+            <img src="img/19.jpg" alt="投影片 19" class="slide-image">
+            <div class="slide-text">ia̋n-jín</div>
+        </div>
+        <div class="slide" data-id="20">
+            <img src="img/20.jpg" alt="投影片 20" class="slide-image">
+            <div class="slide-text">烏頭仔車oo-thâu-á-tshia</div>
+        </div>
+        <div class="slide" data-id="21">
+            <img src="img/21.jpg" alt="投影片 21" class="slide-image">
+            <div class="slide-text">五分仔車gōo-hun-á-tshia</div>
+        </div>
+        <div class="slide" data-id="22">
+            <img src="img/21.jpg" alt="投影片 22" class="slide-image">
+            <div class="slide-text">五分車gōo-hun-tshia</div>
+        </div>
+        <div class="slide" data-id="23">
+            <img src="img/23.jpg" alt="投影片 23" class="slide-image">
+            <div class="slide-text">輕鐵khin-thih</div>
+        </div>
+        <div class="slide" data-id="24">
+            <img src="img/24.jpg" alt="投影片 24" class="slide-image">
+            <div class="slide-text">直升機ti̍t-sing-ki</div>
+        </div>
+        <div class="slide" data-id="25">
+            <img src="img/25.jpg" alt="投影片 25" class="slide-image">
+            <div class="slide-text">ba̍t-té-lih</div>
+        </div>
+        <div class="slide" data-id="26">
+            <img src="img/25.jpg" alt="投影片 26" class="slide-image">
+            <div class="slide-text">電池tiān-tî</div>
+        </div>
+        <div class="slide" data-id="27">
+            <img src="img/27.jpg" alt="投影片 27" class="slide-image">
+            <div class="slide-text">遊覽車iû-lám-tshia</div>
+        </div>
+        <div class="slide" data-id="28">
+            <img src="img/28.jpg" alt="投影片 28" class="slide-image">
+            <div class="slide-text">火珠仔hué/hé-tsu-á</div>
+        </div>
+        <div class="slide" data-id="29">
+            <img src="img/29.jpg" alt="投影片 29" class="slide-image">
+            <div class="slide-text">吉普jì-puh</div>
+        </div>
+        <div class="slide" data-id="30">
+            <img src="img/30.jpg" alt="投影片 30" class="slide-image">
+            <div class="slide-text">野狼仔iá-long-á</div>
+        </div>
+        <div class="slide" data-id="31">
+            <img src="img/30.jpg" alt="投影片 31" class="slide-image">
+            <div class="slide-text">拍ギヤ仔車phah-gí-á-tshia</div>
+        </div>
+        <div class="slide" data-id="32">
+            <img src="img/32.jpg" alt="投影片 32" class="slide-image">
+            <div class="slide-text">計程車kè-tîng/thîng-tshia</div>
+        </div>
+        <div class="slide" data-id="33">
+            <img src="img/32.jpg" alt="投影片 33" class="slide-image">
+            <div class="slide-text">計程車khè-thîng-tshia</div>
+        </div>
+        <div class="slide" data-id="34">
+            <img src="img/34.jpg" alt="投影片 34" class="slide-image">
+            <div class="slide-text">軍艦kun-lām</div>
+        </div>
+        <div class="slide" data-id="35">
+            <img src="img/35.jpg" alt="投影片 35" class="slide-image">
+            <div class="slide-text">飛行機hue/hui/pue-lîng-ki</div>
+        </div>
+        <div class="slide" data-id="36">
+            <img src="img/36.jpg" alt="投影片 36" class="slide-image">
+            <div class="slide-text">牽車khan-tshia</div>
+        </div>
+        <div class="slide" data-id="37">
+            <img src="img/37.jpg" alt="投影片 37" class="slide-image">
+            <div class="slide-text">拋碇pha-tiānn</div>
+        </div>
+        <div class="slide" data-id="38">
+            <img src="img/38.jpg" alt="投影片 38" class="slide-image">
+            <div class="slide-text">掠車lia̍h-tshia</div>
+        </div>
+        <div class="slide" data-id="39">
+            <img src="img/39.jpg" alt="投影片 39" class="slide-image">
+            <div class="slide-text">救護車kiù-hōo-tshia</div>
+        </div>
+        <div class="slide" data-id="40">
+            <img src="img/40.jpg" alt="投影片 40" class="slide-image">
+            <div class="slide-text">輪框lián-khing</div>
+        </div>
+        <div class="slide" data-id="41">
+            <img src="img/41.jpg" alt="投影片 41" class="slide-image">
+            <div class="slide-text">帆船phâng-tsûn</div>
+        </div>
+        <div class="slide" data-id="42">
+            <img src="img/42.jpg" alt="投影片 42" class="slide-image">
+            <div class="slide-text">盤車puânn-tshia</div>
+        </div>
+        <div class="slide" data-id="43">
+            <img src="img/43.jpg" alt="投影片 43" class="slide-image">
+            <div class="slide-text">糞埽車pùn-sò-tshia</div>
+        </div>
+        <div class="slide" data-id="44">
+            <img src="img/44.jpg" alt="投影片 44" class="slide-image">
+            <div class="slide-text">舢舨仔sam-pán-á</div>
+        </div>
+        <div class="slide" data-id="45">
+            <img src="img/37.jpg" alt="投影片 45" class="slide-image">
+            <div class="slide-text">起碇khí-tiānn</div>
+        </div>
+        <div class="slide" data-id="46">
+            <img src="img/46.jpg" alt="投影片 46" class="slide-image">
+            <div class="slide-text">三輪車sann-lián-tshia</div>
+        </div>
+        <div class="slide" data-id="47">
+            <img src="img/47.jpg" alt="投影片 47" class="slide-image">
+            <div class="slide-text">相閃車sio-siám-tshia</div>
+        </div>
+        <div class="slide" data-id="48">
+            <img src="img/48.jpg" alt="投影片 48" class="slide-image">
+            <div class="slide-text">鐵枝thih-ki</div>
+        </div>
+        <div class="slide" data-id="49">
+            <img src="img/49.jpg" alt="投影片 49" class="slide-image">
+            <div class="slide-text">竹棑tik-pâi</div>
+        </div>
+        <div class="slide" data-id="50">
+            <img src="img/49.jpg" alt="投影片 50" class="slide-image">
+            <div class="slide-text">竹棑仔tik-pâi-á</div>
+        </div>
+        <div class="slide" data-id="51">
+            <img src="img/51.jpg" alt="投影片 51" class="slide-image">
+            <div class="slide-text">倒斡tò-uat</div>
+        </div>
+        <div class="slide" data-id="52">
+            <img src="img/52.jpg" alt="投影片 52" class="slide-image">
+            <div class="slide-text">正斡tsiànn-uat</div>
+        </div>
+        <div class="slide" data-id="53">
+            <img src="img/53.jpg" alt="投影片 53" class="slide-image">
+            <div class="slide-text">插車tshah-tshia</div>
+        </div>
+        <div class="slide" data-id="54">
+            <img src="img/53.jpg" alt="投影片 54" class="slide-image">
+            <div class="slide-text">停車thîng-tshia</div>
+        </div>
+        <div class="slide" data-id="55">
+            <img src="img/53.jpg" alt="投影片 55" class="slide-image">
+            <div class="slide-text">擋車 tòng-tshia</div>
+        </div>
+        <div class="slide" data-id="56">
+            <img src="img/53.jpg" alt="投影片 56" class="slide-image">
+            <div class="slide-text">拋車 pha-tshia</div>
+        </div>
+        <div class="slide" data-id="57">
+            <img src="img/57.jpg" alt="投影片 57" class="slide-image">
+            <div class="slide-text">手扞仔tshiú-huānn-á</div>
+        </div>
+        <div class="slide" data-id="58">
+            <img src="img/58.jpg" alt="投影片 58" class="slide-image">
+            <div class="slide-text">手擋tshiú-tòng</div>
+        </div>
+        <div class="slide" data-id="59">
+            <img src="img/58.jpg" alt="投影片 59" class="slide-image">
+            <div class="slide-text">手擋仔tshiú-tòng-á</div>
+        </div>
+        <div class="slide" data-id="60">
+            <img src="img/60.jpg" alt="投影片 60" class="slide-image">
+            <div class="slide-text">戰車tsiàn-tshia</div>
+        </div>
+        <div class="slide" data-id="61">
+            <img src="img/61.jpg" alt="投影片 61" class="slide-image">
+            <div class="slide-text">捷運tsia̍t-ūn</div>
+        </div>
+        <div class="slide" data-id="62">
+            <img src="img/62.jpg" alt="投影片 62" class="slide-image">
+            <div class="slide-text">ia̋n-jín蓋</div>
+        </div>
+        <div class="slide" data-id="63">
+            <img src="img/63.jpg" alt="投影片 63" class="slide-image">
+            <div class="slide-text">車後斗tshia-āu-táu</div>
+        </div>
+        <div class="slide" data-id="64">
+            <img src="img/64.jpg" alt="投影片 64" class="slide-image">
+            <div class="slide-text">船桮 tsûn-pue</div>
+        </div>
+        <div class="slide" data-id="65">
+            <img src="img/64.jpg" alt="投影片 65" class="slide-image">
+            <div class="slide-text">槳仔tsiúnn-á</div>
+        </div>
+        <div class="slide" data-id="66">
+            <img src="img/66.jpg" alt="投影片 66" class="slide-image">
+            <div class="slide-text">lâm-á-khóng車
+なま(生)コン(紅毛塗không-kuh-lih)</div>
+        </div>
+        <div class="slide" data-id="67">
+            <img src="img/67.jpg" alt="投影片 67" class="slide-image">
+            <div class="slide-text">bàn-bà</div>
+        </div>
+        <div class="slide" data-id="68">
+            <img src="img/68.jpg" alt="投影片 68" class="slide-image">
+            <div class="slide-text">豬哥仔ti-ko-á</div>
+        </div>
+        <div class="slide" data-id="69">
+            <img src="img/68.jpg" alt="投影片 69" class="slide-image">
+            <div class="slide-text">堆高仔tui-ko-á</div>
+        </div>
+    </div>
+    <div id="status">點擊開始/暫停</div>
+    <div id="tailo-btn">台羅拼音表</div>
+
+    <!-- 台羅拼音表全螢幕顯示 -->
+    <div id="tailo-overlay">
+        <img id="tailo-image" src="img/tailo-image.png" alt="台羅拼音表">
+        <div id="tailo-close-btn">返回</div>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let currentSlideIndex = 0;
+        let isPlaying = false;
+        let intervalId = null;
+
+        // 隨機排序函數
+        function getRandomSlideIndex() {
+            return Math.floor(Math.random() * totalSlides);
+        }
+
+        // 顯示特定投影片
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+            currentSlideIndex = index;
+        }
+
+        // 播放函數
+        function play() {
+            if (intervalId) {
+                clearInterval(intervalId);
+            }
+            
+            intervalId = setInterval(() => {
+                const randomIndex = getRandomSlideIndex();
+                showSlide(randomIndex);
+            }, 100); // 0.1秒 = 100毫秒
+            
+            isPlaying = true;
+            updateStatus();
+        }
+
+        // 暫停函數
+        function pause() {
+            if (intervalId) {
+                clearInterval(intervalId);
+                intervalId = null;
+            }
+            isPlaying = false;
+            updateStatus();
+        }
+
+        // 切換播放/暫停
+        function togglePlayPause() {
+            if (isPlaying) {
+                pause();
+            } else {
+                play();
+            }
+        }
+
+        // 更新狀態顯示
+        function updateStatus() {
+            const statusElement = document.getElementById('status');
+            if (isPlaying) {
+                statusElement.textContent = '播放中... (點擊暫停)';
+                statusElement.style.background = 'rgba(0,128,0,0.7)';
+            } else {
+                statusElement.textContent = '已暫停 (點擊開始)';
+                statusElement.style.background = 'rgba(128,0,0,0.7)';
+            }
+        }
+
+        // 台羅拼音表功能
+        const tailoBtn = document.getElementById('tailo-btn');
+        const tailoOverlay = document.getElementById('tailo-overlay');
+        const tailoCloseBtn = document.getElementById('tailo-close-btn');
+
+        // 開啟台羅拼音表
+        tailoBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            tailoOverlay.classList.add('show');
+            // 暫停遊戲
+            if (isPlaying) {
+                pause();
+            }
+        });
+
+        // 關閉台羅拼音表
+        tailoCloseBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            tailoOverlay.classList.remove('show');
+        });
+
+        // 點擊背景也可以關閉
+        tailoOverlay.addEventListener('click', function(e) {
+            if (e.target === tailoOverlay) {
+                tailoOverlay.classList.remove('show');
+            }
+        });
+
+        // 滑鼠點擊事件
+        document.getElementById('game-container').addEventListener('click', function(e) {
+            togglePlayPause();
+        });
+
+        // 鍵盤事件（空白鍵、方向鍵、PageUp/PageDown）
+        document.addEventListener('keydown', function(e) {
+            // 如果台羅拼音表正在顯示，ESC 鍵關閉
+            if (tailoOverlay.classList.contains('show')) {
+                if (e.code === 'Escape') {
+                    e.preventDefault();
+                    tailoOverlay.classList.remove('show');
+                }
+                return;
+            }
+
+            // 空白鍵
+            if (e.code === 'Space') {
+                e.preventDefault();
+                togglePlayPause();
+            }
+            // 方向鍵：上、下、左、右
+            else if (e.code === 'ArrowUp' || e.code === 'ArrowDown' || 
+                     e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
+                e.preventDefault();
+                togglePlayPause();
+            }
+            // 簡報筆按鍵：PageUp（上一頁/左鍵）、PageDown（下一頁/右鍵）
+            else if (e.code === 'PageUp' || e.code === 'PageDown') {
+                e.preventDefault();
+                togglePlayPause();
+            }
+        });
+
+        // 禁止右鍵選單
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // 禁止選取文字（額外保護）
+        document.addEventListener('selectstart', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // 禁止拖曳
+        document.addEventListener('dragstart', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // 初始化 - 顯示第一張投影片
+        showSlide(0);
+        updateStatus();
+    </script>
+<script>/* 預載圖片（拆圖版新增；不影響版面與流程） */window.addEventListener("load",function(){try{["img/1.jpg", "img/10.jpg", "img/11.jpg", "img/13.jpg", "img/14.jpg", "img/15.jpg", "img/16.jpg", "img/19.jpg", "img/20.jpg", "img/21.jpg", "img/23.jpg", "img/24.jpg", "img/25.jpg", "img/27.jpg", "img/28.jpg", "img/29.jpg", "img/3.jpg", "img/30.jpg", "img/32.jpg", "img/34.jpg", "img/35.jpg", "img/36.jpg", "img/37.jpg", "img/38.jpg", "img/39.jpg", "img/40.jpg", "img/41.jpg", "img/42.jpg", "img/43.jpg", "img/44.jpg", "img/46.jpg", "img/47.jpg", "img/48.jpg", "img/49.jpg", "img/5.jpg", "img/51.jpg", "img/52.jpg", "img/53.jpg", "img/57.jpg", "img/58.jpg", "img/6.jpg", "img/60.jpg", "img/61.jpg", "img/62.jpg", "img/63.jpg", "img/64.jpg", "img/66.jpg", "img/67.jpg", "img/68.jpg", "img/9.jpg", "img/image.jpg", "img/image.png", "img/tailo-image.png"].forEach(function(u){var i=new Image();i.src=u;});}catch(e){}});</script>
+</body>
+</html>
