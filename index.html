@@ -26,8 +26,8 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#111}
 #rail button:hover,#rail button:focus-visible{background:#FFD400;color:#111;outline:none}
 #tqrf .ex{display:none}#tqrf.on .en{display:none}#tqrf.on .ex{display:inline}
 @media (orientation:portrait){
-  /* 直式底圖 contain 置中：鈕放在底圖頂端正中央（原署名處） */
-  #rail{right:auto;left:50%;transform:translateX(-50%);top:calc((100vh - min(100vh,calc(100vw * 1.778))) / 2 + min(100vh,calc(100vw * 1.778)) * 0.004);--b:clamp(30px,calc(min(100vh,calc(100vw * 1.778)) * 0.036),52px)}
+  /* 直式（手機）：雙鈕固定在螢幕右上角 */
+  #rail{top:8px;right:8px;--b:clamp(34px,9vw,48px)}
 }
 #tqrfull{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vh;background:#fff;color:#111;cursor:pointer;padding:1.5vh 2vw 1vh;box-sizing:border-box;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
 #tqrfull[hidden]{display:none}
