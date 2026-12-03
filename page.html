@@ -5,7 +5,7 @@
   Copyright © 2026 詹宗龍（臺中明道中學）. All rights reserved.
   【引用來源】
   交通工具圖片蒐集自網路，著作權屬各原權利人，僅限於教學使用。
-  臺羅字型使用「豆腐烏 Tauhu Oo」（https://tauhu.tw/），依 SIL Open Font License 1.1 授權。
+  臺羅字型使用「豆腐烏 Tauhu Oo 20.05」子集（https://tauhu.tw/ ，SIL Open Font License 1.1，見 fonts/OFL.txt）。
   本網頁之程式碼、版面與教案設計著作權屬詹宗龍所有，僅供非營利之教育教學使用；前述引用之他人作品，著作權仍屬各原權利人。
   未經著作權人書面授權，不得重製、改作、散布或修改本網頁之全部或一部分。
 -->
@@ -15,14 +15,19 @@
     <meta name="author" content="詹宗龍（臺中明道中學）">
     <meta name="copyright" content="© 2026 詹宗龍（臺中明道中學）。保留一切權利。">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--RANDOMSPEED-->
+<link rel="preload" href="fonts/tauhu-oo-sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/image-jpg.webp" media="(orientation:landscape)" fetchpriority="high">
+<link rel="preload" as="image" href="img/image.webp" media="(orientation:portrait)" fetchpriority="high">
+<style>@font-face{font-family:TauhuOoSub;src:url(fonts/tauhu-oo-sub.woff2) format("woff2");font-weight:400;font-display:swap}</style>
     <title>交通工具亂數</title>
-    <link href="https://tauhu.tw/tauhu-oo.css" rel="stylesheet">
+    
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: tauhu-oo, sans-serif;
+            font-family: TauhuOoSub, tauhu-oo, sans-serif;
             user-select: none;
             -webkit-user-select: none;
             -moz-user-select: none;
@@ -48,7 +53,7 @@
         /* 橫式螢幕使用 pic.png */
         @media screen and (orientation: landscape) {
             #game-container {
-                background-image: url("img/image.jpg");
+                background-image: url("img/image-jpg.webp");
                 background-size: 100% 100%;
             }
         }
@@ -56,7 +61,7 @@
         /* 直式螢幕使用 pic2.png */
         @media screen and (orientation: portrait) {
             #game-container {
-                background-image: url("img/image.png");
+                background-image: url("img/image.webp");
             }
         }
 
@@ -324,19 +329,19 @@
     <div id="game-container">
 
         <div class="slide" data-id="1">
-            <img src="img/1.jpg" alt="投影片 1" class="slide-image">
+            <img src="img/1.webp" alt="投影片 1" class="slide-image">
             <div class="slide-text">thoo-lá-khuh</div>
         </div>
         <div class="slide" data-id="2">
-            <img src="img/1.jpg" alt="投影片 2" class="slide-image">
+            <img src="img/1.webp" alt="投影片 2" class="slide-image">
             <div class="slide-text">卡車khah-tshia</div>
         </div>
         <div class="slide" data-id="3">
-            <img src="img/3.jpg" alt="投影片 3" class="slide-image">
+            <img src="img/3.webp" alt="投影片 3" class="slide-image">
             <div class="slide-text">𣁳仔機khat-á-ki</div>
         </div>
         <div class="slide" data-id="4">
-            <img src="img/3.jpg" alt="投影片 4" class="slide-image">
+            <img src="img/3.webp" alt="投影片 4" class="slide-image">
             <div class="slide-text">怪手kuài-tshiú</div>
         </div>
         <div class="slide" data-id="5">
@@ -356,7 +361,7 @@
             <div class="slide-text">山貓suann-niau</div>
         </div>
         <div class="slide" data-id="9">
-            <img src="img/9.jpg" alt="投影片 9" class="slide-image">
+            <img src="img/9.webp" alt="投影片 9" class="slide-image">
             <div class="slide-text">ha̋n-tóo-luh</div>
         </div>
         <div class="slide" data-id="10">
@@ -364,19 +369,19 @@
             <div class="slide-text">砂石仔車sua-tsio̍h-á-tshia</div>
         </div>
         <div class="slide" data-id="11">
-            <img src="img/11.jpg" alt="投影片 11" class="slide-image">
+            <img src="img/11.webp" alt="投影片 11" class="slide-image">
             <div class="slide-text">oo-tóo-bái</div>
         </div>
         <div class="slide" data-id="12">
-            <img src="img/11.jpg" alt="投影片 12" class="slide-image">
+            <img src="img/11.webp" alt="投影片 12" class="slide-image">
             <div class="slide-text">機車ki-tshia</div>
         </div>
         <div class="slide" data-id="13">
-            <img src="img/13.jpg" alt="投影片 13" class="slide-image">
+            <img src="img/13.webp" alt="投影片 13" class="slide-image">
             <div class="slide-text">ba̍k-kú-mí-lah</div>
         </div>
         <div class="slide" data-id="14">
-            <img src="img/14.jpg" alt="投影片 14" class="slide-image">
+            <img src="img/14.webp" alt="投影片 14" class="slide-image">
             <div class="slide-text">ba̍k-kú-mí-lah</div>
         </div>
         <div class="slide" data-id="15">
@@ -384,15 +389,15 @@
             <div class="slide-text">吊車tiàu-tshia</div>
         </div>
         <div class="slide" data-id="16">
-            <img src="img/16.jpg" alt="投影片 16" class="slide-image">
+            <img src="img/16.webp" alt="投影片 16" class="slide-image">
             <div class="slide-text">水龍車tsuí-lîng-tshia</div>
         </div>
         <div class="slide" data-id="17">
-            <img src="img/16.jpg" alt="投影片 17" class="slide-image">
+            <img src="img/16.webp" alt="投影片 17" class="slide-image">
             <div class="slide-text">拍火車phah-hué-tshia</div>
         </div>
         <div class="slide" data-id="18">
-            <img src="img/16.jpg" alt="投影片 18" class="slide-image">
+            <img src="img/16.webp" alt="投影片 18" class="slide-image">
             <div class="slide-text">消防車siau-hông-tshia</div>
         </div>
         <div class="slide" data-id="19">
@@ -400,7 +405,7 @@
             <div class="slide-text">ia̋n-jín</div>
         </div>
         <div class="slide" data-id="20">
-            <img src="img/20.jpg" alt="投影片 20" class="slide-image">
+            <img src="img/20.webp" alt="投影片 20" class="slide-image">
             <div class="slide-text">烏頭仔車oo-thâu-á-tshia</div>
         </div>
         <div class="slide" data-id="21">
@@ -416,15 +421,15 @@
             <div class="slide-text">輕鐵khin-thih</div>
         </div>
         <div class="slide" data-id="24">
-            <img src="img/24.jpg" alt="投影片 24" class="slide-image">
+            <img src="img/24.webp" alt="投影片 24" class="slide-image">
             <div class="slide-text">直升機ti̍t-sing-ki</div>
         </div>
         <div class="slide" data-id="25">
-            <img src="img/25.jpg" alt="投影片 25" class="slide-image">
+            <img src="img/25.webp" alt="投影片 25" class="slide-image">
             <div class="slide-text">ba̍t-té-lih</div>
         </div>
         <div class="slide" data-id="26">
-            <img src="img/25.jpg" alt="投影片 26" class="slide-image">
+            <img src="img/25.webp" alt="投影片 26" class="slide-image">
             <div class="slide-text">電池tiān-tî</div>
         </div>
         <div class="slide" data-id="27">
@@ -432,7 +437,7 @@
             <div class="slide-text">遊覽車iû-lám-tshia</div>
         </div>
         <div class="slide" data-id="28">
-            <img src="img/28.jpg" alt="投影片 28" class="slide-image">
+            <img src="img/28.webp" alt="投影片 28" class="slide-image">
             <div class="slide-text">火珠仔hué/hé-tsu-á</div>
         </div>
         <div class="slide" data-id="29">
@@ -440,27 +445,27 @@
             <div class="slide-text">吉普jì-puh</div>
         </div>
         <div class="slide" data-id="30">
-            <img src="img/30.jpg" alt="投影片 30" class="slide-image">
+            <img src="img/30.webp" alt="投影片 30" class="slide-image">
             <div class="slide-text">野狼仔iá-long-á</div>
         </div>
         <div class="slide" data-id="31">
-            <img src="img/30.jpg" alt="投影片 31" class="slide-image">
+            <img src="img/30.webp" alt="投影片 31" class="slide-image">
             <div class="slide-text">拍ギヤ仔車phah-gí-á-tshia</div>
         </div>
         <div class="slide" data-id="32">
-            <img src="img/32.jpg" alt="投影片 32" class="slide-image">
+            <img src="img/32.webp" alt="投影片 32" class="slide-image">
             <div class="slide-text">計程車kè-tîng/thîng-tshia</div>
         </div>
         <div class="slide" data-id="33">
-            <img src="img/32.jpg" alt="投影片 33" class="slide-image">
+            <img src="img/32.webp" alt="投影片 33" class="slide-image">
             <div class="slide-text">計程車khè-thîng-tshia</div>
         </div>
         <div class="slide" data-id="34">
-            <img src="img/34.jpg" alt="投影片 34" class="slide-image">
+            <img src="img/34.webp" alt="投影片 34" class="slide-image">
             <div class="slide-text">軍艦kun-lām</div>
         </div>
         <div class="slide" data-id="35">
-            <img src="img/35.jpg" alt="投影片 35" class="slide-image">
+            <img src="img/35.webp" alt="投影片 35" class="slide-image">
             <div class="slide-text">飛行機hue/hui/pue-lîng-ki</div>
         </div>
         <div class="slide" data-id="36">
@@ -468,11 +473,11 @@
             <div class="slide-text">牽車khan-tshia</div>
         </div>
         <div class="slide" data-id="37">
-            <img src="img/37.jpg" alt="投影片 37" class="slide-image">
+            <img src="img/37.webp" alt="投影片 37" class="slide-image">
             <div class="slide-text">拋碇pha-tiānn</div>
         </div>
         <div class="slide" data-id="38">
-            <img src="img/38.jpg" alt="投影片 38" class="slide-image">
+            <img src="img/38.webp" alt="投影片 38" class="slide-image">
             <div class="slide-text">掠車lia̍h-tshia</div>
         </div>
         <div class="slide" data-id="39">
@@ -480,7 +485,7 @@
             <div class="slide-text">救護車kiù-hōo-tshia</div>
         </div>
         <div class="slide" data-id="40">
-            <img src="img/40.jpg" alt="投影片 40" class="slide-image">
+            <img src="img/40.webp" alt="投影片 40" class="slide-image">
             <div class="slide-text">輪框lián-khing</div>
         </div>
         <div class="slide" data-id="41">
@@ -488,11 +493,11 @@
             <div class="slide-text">帆船phâng-tsûn</div>
         </div>
         <div class="slide" data-id="42">
-            <img src="img/42.jpg" alt="投影片 42" class="slide-image">
+            <img src="img/42.webp" alt="投影片 42" class="slide-image">
             <div class="slide-text">盤車puânn-tshia</div>
         </div>
         <div class="slide" data-id="43">
-            <img src="img/43.jpg" alt="投影片 43" class="slide-image">
+            <img src="img/43.webp" alt="投影片 43" class="slide-image">
             <div class="slide-text">糞埽車pùn-sò-tshia</div>
         </div>
         <div class="slide" data-id="44">
@@ -500,15 +505,15 @@
             <div class="slide-text">舢舨仔sam-pán-á</div>
         </div>
         <div class="slide" data-id="45">
-            <img src="img/37.jpg" alt="投影片 45" class="slide-image">
+            <img src="img/37.webp" alt="投影片 45" class="slide-image">
             <div class="slide-text">起碇khí-tiānn</div>
         </div>
         <div class="slide" data-id="46">
-            <img src="img/46.jpg" alt="投影片 46" class="slide-image">
+            <img src="img/46.webp" alt="投影片 46" class="slide-image">
             <div class="slide-text">三輪車sann-lián-tshia</div>
         </div>
         <div class="slide" data-id="47">
-            <img src="img/47.jpg" alt="投影片 47" class="slide-image">
+            <img src="img/47.webp" alt="投影片 47" class="slide-image">
             <div class="slide-text">相閃車sio-siám-tshia</div>
         </div>
         <div class="slide" data-id="48">
@@ -524,11 +529,11 @@
             <div class="slide-text">竹棑仔tik-pâi-á</div>
         </div>
         <div class="slide" data-id="51">
-            <img src="img/51.jpg" alt="投影片 51" class="slide-image">
+            <img src="img/51.webp" alt="投影片 51" class="slide-image">
             <div class="slide-text">倒斡tò-uat</div>
         </div>
         <div class="slide" data-id="52">
-            <img src="img/52.jpg" alt="投影片 52" class="slide-image">
+            <img src="img/52.webp" alt="投影片 52" class="slide-image">
             <div class="slide-text">正斡tsiànn-uat</div>
         </div>
         <div class="slide" data-id="53">
@@ -552,11 +557,11 @@
             <div class="slide-text">手扞仔tshiú-huānn-á</div>
         </div>
         <div class="slide" data-id="58">
-            <img src="img/58.jpg" alt="投影片 58" class="slide-image">
+            <img src="img/58.webp" alt="投影片 58" class="slide-image">
             <div class="slide-text">手擋tshiú-tòng</div>
         </div>
         <div class="slide" data-id="59">
-            <img src="img/58.jpg" alt="投影片 59" class="slide-image">
+            <img src="img/58.webp" alt="投影片 59" class="slide-image">
             <div class="slide-text">手擋仔tshiú-tòng-á</div>
         </div>
         <div class="slide" data-id="60">
@@ -572,7 +577,7 @@
             <div class="slide-text">ia̋n-jín蓋</div>
         </div>
         <div class="slide" data-id="63">
-            <img src="img/63.jpg" alt="投影片 63" class="slide-image">
+            <img src="img/63.webp" alt="投影片 63" class="slide-image">
             <div class="slide-text">車後斗tshia-āu-táu</div>
         </div>
         <div class="slide" data-id="64">
@@ -589,15 +594,15 @@
 なま(生)コン(紅毛塗không-kuh-lih)</div>
         </div>
         <div class="slide" data-id="67">
-            <img src="img/67.jpg" alt="投影片 67" class="slide-image">
+            <img src="img/67.webp" alt="投影片 67" class="slide-image">
             <div class="slide-text">bàn-bà</div>
         </div>
         <div class="slide" data-id="68">
-            <img src="img/68.jpg" alt="投影片 68" class="slide-image">
+            <img src="img/68.webp" alt="投影片 68" class="slide-image">
             <div class="slide-text">豬哥仔ti-ko-á</div>
         </div>
         <div class="slide" data-id="69">
-            <img src="img/68.jpg" alt="投影片 69" class="slide-image">
+            <img src="img/68.webp" alt="投影片 69" class="slide-image">
             <div class="slide-text">堆高仔tui-ko-á</div>
         </div>
     </div>
@@ -607,7 +612,7 @@
     <!-- 台羅拼音表全螢幕顯示 -->
     <div id="copyright-bar">© 2026 詹宗龍（臺中明道中學）</div>
     <div id="tailo-overlay">
-        <img id="tailo-image" src="img/tailo-image.png?v=2" alt="台羅拼音表">
+        <img id="tailo-image" src="img/tailo-image.webp?v=2" alt="台羅拼音表">
         <div id="tailo-close-btn">返回</div>
     </div>
 
@@ -760,6 +765,6 @@
         showSlide(0);
         updateStatus();
     </script>
-<script>/* 預載圖片（拆圖版新增；不影響版面與流程） */window.addEventListener("load",function(){try{["img/1.jpg", "img/10.jpg", "img/11.jpg", "img/13.jpg", "img/14.jpg", "img/15.jpg", "img/16.jpg", "img/19.jpg", "img/20.jpg", "img/21.jpg", "img/23.jpg", "img/24.jpg", "img/25.jpg", "img/27.jpg", "img/28.jpg", "img/29.jpg", "img/3.jpg", "img/30.jpg", "img/32.jpg", "img/34.jpg", "img/35.jpg", "img/36.jpg", "img/37.jpg", "img/38.jpg", "img/39.jpg", "img/40.jpg", "img/41.jpg", "img/42.jpg", "img/43.jpg", "img/44.jpg", "img/46.jpg", "img/47.jpg", "img/48.jpg", "img/49.jpg", "img/5.jpg", "img/51.jpg", "img/52.jpg", "img/53.jpg", "img/57.jpg", "img/58.jpg", "img/6.jpg", "img/60.jpg", "img/61.jpg", "img/62.jpg", "img/63.jpg", "img/64.jpg", "img/66.jpg", "img/67.jpg", "img/68.jpg", "img/9.jpg", "img/image.jpg", "img/image.png", "img/tailo-image.png?v=2"].forEach(function(u){var i=new Image();i.src=u;});}catch(e){}});</script>
+<script>/* 預載圖片（拆圖版新增；不影響版面與流程） */window.addEventListener("load",function(){try{["img/1.webp", "img/10.jpg", "img/11.webp", "img/13.webp", "img/14.webp", "img/15.jpg", "img/16.webp", "img/19.jpg", "img/20.webp", "img/21.jpg", "img/23.jpg", "img/24.webp", "img/25.webp", "img/27.jpg", "img/28.webp", "img/29.jpg", "img/3.webp", "img/30.webp", "img/32.webp", "img/34.webp", "img/35.webp", "img/36.jpg", "img/37.webp", "img/38.webp", "img/39.jpg", "img/40.webp", "img/41.jpg", "img/42.webp", "img/43.webp", "img/44.jpg", "img/46.webp", "img/47.webp", "img/48.jpg", "img/49.jpg", "img/5.jpg", "img/51.webp", "img/52.webp", "img/53.jpg", "img/57.jpg", "img/58.webp", "img/6.jpg", "img/60.jpg", "img/61.jpg", "img/62.jpg", "img/63.webp", "img/64.jpg", "img/66.jpg", "img/67.webp", "img/68.webp", "img/9.webp", "img/image-jpg.webp", "img/image.webp", "img/tailo-image.webp?v=2"].forEach(function(u){var i=new Image();i.src=u;});}catch(e){}});</script>
 </body>
 </html>
