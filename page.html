@@ -301,6 +301,22 @@
                 margin-bottom: 1vh;
             }
         }
+
+        /* 版權列（2026-12-03）：頂端正中央，與全螢幕／QR 鈕同一條帶 */
+        #copyright-bar {
+            position: fixed; z-index: 1500; left: 50%; transform: translateX(-50%);
+            top: clamp(4px,0.9vh,14px); height: clamp(30px,4.2vh,52px); display: flex; align-items: center;
+            font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+            font-size: clamp(12px, 2.1vh, 24px); font-weight: 700; color: #222;
+            white-space: nowrap; pointer-events: none;
+        }
+        /* 拼音表「返回」鈕移到兩顆圖示鈕下方，不重疊 */
+        #tailo-overlay #tailo-close-btn { top: calc(clamp(4px,0.9vh,14px) + clamp(30px,4.2vh,52px) + 12px); }
+        @media (orientation: portrait) {
+            #copyright-bar { top: calc(calc((100vh - min(100vh,calc(100vw * 1.778))) / 2 + min(100vh,calc(100vw * 1.778)) * 0.004) + clamp(30px,calc(min(100vh,calc(100vw * 1.778)) * 0.036),52px) + 6px); height: auto;
+                font-size: clamp(11px, calc(min(100vh,calc(100vw * 1.778)) * 0.017), 20px); }
+            #tailo-overlay #tailo-close-btn { top: calc(calc((100vh - min(100vh,calc(100vw * 1.778))) / 2 + min(100vh,calc(100vw * 1.778)) * 0.004) + clamp(30px,calc(min(100vh,calc(100vw * 1.778)) * 0.036),52px) + 12px); }
+        }
     </style>
 <!--FAVICON--><link rel="icon" type="image/png" sizes="192x192" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png"><!--/FAVICON-->
 </head>
@@ -589,8 +605,9 @@
     <div id="tailo-btn">台羅拼音表</div>
 
     <!-- 台羅拼音表全螢幕顯示 -->
+    <div id="copyright-bar">© 2026 詹宗龍（臺中明道中學）</div>
     <div id="tailo-overlay">
-        <img id="tailo-image" src="img/tailo-image.png" alt="台羅拼音表">
+        <img id="tailo-image" src="img/tailo-image.png?v=2" alt="台羅拼音表">
         <div id="tailo-close-btn">返回</div>
     </div>
 
@@ -743,6 +760,6 @@
         showSlide(0);
         updateStatus();
     </script>
-<script>/* 預載圖片（拆圖版新增；不影響版面與流程） */window.addEventListener("load",function(){try{["img/1.jpg", "img/10.jpg", "img/11.jpg", "img/13.jpg", "img/14.jpg", "img/15.jpg", "img/16.jpg", "img/19.jpg", "img/20.jpg", "img/21.jpg", "img/23.jpg", "img/24.jpg", "img/25.jpg", "img/27.jpg", "img/28.jpg", "img/29.jpg", "img/3.jpg", "img/30.jpg", "img/32.jpg", "img/34.jpg", "img/35.jpg", "img/36.jpg", "img/37.jpg", "img/38.jpg", "img/39.jpg", "img/40.jpg", "img/41.jpg", "img/42.jpg", "img/43.jpg", "img/44.jpg", "img/46.jpg", "img/47.jpg", "img/48.jpg", "img/49.jpg", "img/5.jpg", "img/51.jpg", "img/52.jpg", "img/53.jpg", "img/57.jpg", "img/58.jpg", "img/6.jpg", "img/60.jpg", "img/61.jpg", "img/62.jpg", "img/63.jpg", "img/64.jpg", "img/66.jpg", "img/67.jpg", "img/68.jpg", "img/9.jpg", "img/image.jpg", "img/image.png", "img/tailo-image.png"].forEach(function(u){var i=new Image();i.src=u;});}catch(e){}});</script>
+<script>/* 預載圖片（拆圖版新增；不影響版面與流程） */window.addEventListener("load",function(){try{["img/1.jpg", "img/10.jpg", "img/11.jpg", "img/13.jpg", "img/14.jpg", "img/15.jpg", "img/16.jpg", "img/19.jpg", "img/20.jpg", "img/21.jpg", "img/23.jpg", "img/24.jpg", "img/25.jpg", "img/27.jpg", "img/28.jpg", "img/29.jpg", "img/3.jpg", "img/30.jpg", "img/32.jpg", "img/34.jpg", "img/35.jpg", "img/36.jpg", "img/37.jpg", "img/38.jpg", "img/39.jpg", "img/40.jpg", "img/41.jpg", "img/42.jpg", "img/43.jpg", "img/44.jpg", "img/46.jpg", "img/47.jpg", "img/48.jpg", "img/49.jpg", "img/5.jpg", "img/51.jpg", "img/52.jpg", "img/53.jpg", "img/57.jpg", "img/58.jpg", "img/6.jpg", "img/60.jpg", "img/61.jpg", "img/62.jpg", "img/63.jpg", "img/64.jpg", "img/66.jpg", "img/67.jpg", "img/68.jpg", "img/9.jpg", "img/image.jpg", "img/image.png", "img/tailo-image.png?v=2"].forEach(function(u){var i=new Image();i.src=u;});}catch(e){}});</script>
 </body>
 </html>

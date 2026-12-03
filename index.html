@@ -3,8 +3,8 @@
 <!--
   交通工具亂數
   Copyright © 2026 詹宗龍（臺中明道中學）. All rights reserved.
-  按鈕列外框（2026-12-02）：右側（直螢幕在頂端）固定放「全螢幕」「QR code」圖示鈕（原網頁已有全螢幕鈕者只放 QR code），
-  原網頁 page.html 在其餘區域重新排版，按鈕永遠不會擋到網頁內容。
+  全螢幕／QR code 圖示鈕（2026-12-03）：底圖已移除署名文字，兩顆鈕浮在原署名位置
+  （橫式右上角、直式底圖頂端正中央），原網頁 page.html 滿版顯示。
   本網頁之程式碼、版面與教案設計著作權屬詹宗龍所有，僅供非營利之教育教學使用。
 -->
 <html lang="zh-Hant-TW">
@@ -17,14 +17,17 @@
 <!--FAVICON--><link rel="icon" type="image/png" sizes="192x192" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png"><!--/FAVICON-->
 <style>
 html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#111}
-#wrap{position:fixed;inset:0;display:flex;flex-direction:row}
-#pg{flex:1 1 auto;min-width:0;min-height:0;width:100%;height:100%;border:0;display:block;background:#fff}
-#rail{flex:0 0 52px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0;background:#111;border-left:2px solid #FFD400}
-#rail button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:40px;height:40px;margin:0;padding:0;background:#111;color:#FFD400;border:2px solid #FFD400;border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#rail .qi{width:20px;height:20px;color:currentColor}
+#wrap{position:fixed;inset:0}
+#pg{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}
+#rail{position:fixed;z-index:5;display:flex;flex-direction:row;gap:clamp(6px,0.8vw,12px);top:clamp(4px,0.9vh,14px);right:1.3vw;--b:clamp(30px,4.2vh,52px)}
+#rail button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:var(--b);height:var(--b);margin:0;padding:0;background:#111;color:#FFD400;border:2px solid #FFD400;border-radius:22%;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+#rail .qi{width:52%;height:52%;color:currentColor}
 #rail button:hover,#rail button:focus-visible{background:#FFD400;color:#111;outline:none}
 #tqrf .ex{display:none}#tqrf.on .en{display:none}#tqrf.on .ex{display:inline}
-@media (orientation:portrait){#wrap{flex-direction:column}#rail{order:-1;flex:0 0 48px;flex-direction:row;justify-content:flex-end;padding:0 8px;border-left:0;border-bottom:2px solid #FFD400}}
+@media (orientation:portrait){
+  /* 直式底圖 contain 置中：鈕放在底圖頂端正中央（原署名處） */
+  #rail{right:auto;left:50%;transform:translateX(-50%);top:calc((100vh - min(100vh,calc(100vw * 1.778))) / 2 + min(100vh,calc(100vw * 1.778)) * 0.004);--b:clamp(30px,calc(min(100vh,calc(100vw * 1.778)) * 0.036),52px)}
+}
 #tqrfull{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vh;background:#fff;color:#111;cursor:pointer;padding:1.5vh 2vw 1vh;box-sizing:border-box;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
 #tqrfull[hidden]{display:none}
 #tqrfull .qrimg{width:min(96vw,calc(100vh - 64px));aspect-ratio:1}
