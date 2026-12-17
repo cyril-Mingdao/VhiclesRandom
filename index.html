@@ -108,7 +108,7 @@ d.addEventListener('fullscreenchange',fsc);d.addEventListener('webkitfullscreenc
 /* 下載鈕：先預覽（不進入全螢幕），再按「下載 PDF」。Chrome／Edge 電腦版開「另存新檔」並預設桌面，其他瀏覽器用一般下載。
    © 2026 詹宗龍（臺中明道中學） */
 (() => {
-  const DOCS = [{"tab": "講義(小組)", "title": "學思達講義(小組)《交通工具亂數》", "img": ["handout-1.webp?v=dd8fd55e", "handout-2.webp?v=3be41ac0", "handout-3.webp?v=93b8486f", "handout-4.webp?v=ad944e6a", "handout-5.webp?v=28b1054c"], "pdf": "handout.pdf?v=d686d31f", "name": "詹宗龍-交通工具亂數-學思達講義(小組).pdf", "wide": true}], LINKS = [];
+  const DOCS = [{"tab": "講義(小組)", "title": "學思達講義(小組)《交通工具亂數》", "img": ["handout-1.webp?v=dd8fd55e", "handout-2.webp?v=3be41ac0", "handout-3.webp?v=93b8486f", "handout-4.webp?v=ad944e6a", "handout-5.webp?v=28b1054c"], "pdf": "handout.pdf?v=d686d31f", "name": "詹宗龍-交通工具亂數-學思達講義(小組).pdf", "wide": true}, {"tab": "講義(個人)", "title": "學思達講義(個人)《交通工具亂數》", "img": ["handout-personal-1.webp?v=98efb6f2", "handout-personal-2.webp?v=ddcda9d6"], "pdf": "handout-personal.pdf?v=0b86f02e", "name": "詹宗龍-交通工具亂數-學思達講義(個人).pdf", "wide": true}], LINKS = [];
   const d = document, $ = id => d.getElementById(id);
   const ov = d.createElement('div');
   ov.id = 'thk'; ov.hidden = true; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', '下載');
